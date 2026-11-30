@@ -12,7 +12,7 @@ Things not done yet. Each item says what is left and how to finish it.
 
 ## 2. Docker Desktop on Windows
 
-The NixOS engine is the only one in use: uninstall Docker Desktop and remove the `7-docker` GlazeWM workspace from `win-ricing`.
+The NixOS engine is the only one in use: uninstall Docker Desktop.
 
 ## 3. Version drift between Homebrew and Nix
 

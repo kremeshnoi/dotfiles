@@ -24,7 +24,6 @@ Everything else sits on `cmd+ctrl` on macOS and on `ctrl+alt` on Windows, so her
 | claude | `a` | — |
 | slack | `m` | — |
 | obsidian | `n` | `n` |
-| docker | `c` | `c` |
 | tabularis | `d` | — |
 | spotify | — | `s` |
 | comm | — | `m` |
