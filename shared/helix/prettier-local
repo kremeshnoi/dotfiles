@@ -1,0 +1,10 @@
+#!/bin/sh
+file="$1"
+dir=$(cd "$(dirname "$file")" 2>/dev/null && pwd)
+while [ -n "$dir" ] && [ "$dir" != "/" ]; do
+  if [ -x "$dir/node_modules/.bin/prettier" ]; then
+    exec "$dir/node_modules/.bin/prettier" --stdin-filepath "$file"
+  fi
+  dir=$(dirname "$dir")
+done
+exec cat

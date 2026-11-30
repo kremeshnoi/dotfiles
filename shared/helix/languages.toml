@@ -19,39 +19,47 @@ codeAction = { disableRuleComment = { enable = true, location = "separateLine" }
 [[language]]
 name = "javascript"
 language-servers = ["typescript-language-server", "eslint"]
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "typescript"
 language-servers = ["typescript-language-server", "eslint"]
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "jsx"
 language-servers = ["typescript-language-server", "eslint"]
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "tsx"
 language-servers = ["typescript-language-server", "eslint"]
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "vue"
 language-servers = ["vuels", "eslint"]
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "html"
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "css"
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "scss"
-formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+formatter = { command = "prettier-local", args = ["%{buffer_name}"] }
+auto-format = true
 
 [[language]]
 name = "php"
