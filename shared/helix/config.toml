@@ -36,3 +36,11 @@ newline = "none"
 [editor.inline-diagnostics]
 cursor-line = "warning"
 other-lines = "warning"
+
+[keys.normal.space.o]
+a = ":sh helix-copy-path absolute '%{buffer_name}'"
+r = ":sh helix-copy-path repo '%{buffer_name}'"
+s = ":sh helix-copy-path submodule '%{buffer_name}'"
+A = ":sh helix-copy-path absolute '%{buffer_name}' %{cursor_line}"
+R = ":sh helix-copy-path repo '%{buffer_name}' %{cursor_line}"
+S = ":sh helix-copy-path submodule '%{buffer_name}' %{cursor_line}"

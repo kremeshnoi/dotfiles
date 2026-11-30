@@ -1,0 +1,36 @@
+#!/bin/sh
+mode="$1"
+file="$2"
+line="$3"
+dir=$(cd "$(dirname "$file")" && pwd)
+absolute="$dir/$(basename "$file")"
+
+relative_to() {
+  root="$1"
+  [ -n "$root" ] && printf '%s' "${absolute#"$root"/}" || printf '%s' "$absolute"
+}
+
+case "$mode" in
+  absolute) path="$absolute" ;;
+  repo)
+    root=$(git -C "$dir" rev-parse --show-superproject-working-tree 2>/dev/null)
+    [ -n "$root" ] || root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)
+    path=$(relative_to "$root")
+    ;;
+  submodule) path=$(relative_to "$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)") ;;
+  *) echo "usage: helix-copy-path absolute|repo|submodule <file> [line]" >&2; exit 1 ;;
+esac
+
+[ -n "$line" ] && path="$path:$line"
+
+if command -v pbcopy >/dev/null; then
+  printf '%s' "$path" | pbcopy
+elif command -v wl-copy >/dev/null; then
+  printf '%s' "$path" | wl-copy
+elif command -v clip.exe >/dev/null; then
+  printf '%s' "$path" | clip.exe
+else
+  printf '%s' "$path" | xclip -selection clipboard
+fi
+
+printf '%s\n' "$path"
