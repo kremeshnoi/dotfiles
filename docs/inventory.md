@@ -59,6 +59,8 @@ The submodule nix-config ([ADR 0019](adr/0019-nix-in-its-own-repo.md)).
 | `lazydocker/config.yml` | lazydocker shows stopped containers too, returns from commands at once, opens logs with the last 500 lines | copied to lazydocker's default path | not placed yet |
 | `bat/themes/GitHub Dark.tmTheme` | syntax theme with the palette of Helix `github_dark`, used by delta | `bat cache --build --source` in `home/bat.nix` | `bat cache --build --source` in `install.sh` |
 | `helix/` | Helix config, languages, transparent themes | copied to `~/.config/helix` | copied to `~/.config/helix` |
+| `helix/prettier-local` | Helix formatter: the project's own Prettier, or the buffer unchanged | placed by `home/helix.nix` at `~/.local/bin/prettier-local` | copied to `~/.local/bin/prettier-local` |
+| `helix/helix-copy-path` | copies the current file's path to the clipboard for the `space o` keys | placed by `home/helix.nix` at `~/.local/bin/helix-copy-path` | copied to `~/.local/bin/helix-copy-path` |
 | `herdr/versions.toml` | herdr version | read by `pkgs/herdr.nix` | read by `install.sh` |
 | `herdr/base.toml` | herdr theme, sound and UI for every machine | first part of the config | first part of the config |
 | `herdr/keys-windows.toml`, `keys-macos.toml` | herdr keys per OS: blank `lwin` jumps for AutoHotkey, `alt` on macOS | second part, chosen by the platform module | `keys-macos.toml`, second part |
