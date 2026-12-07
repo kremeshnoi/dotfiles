@@ -15,13 +15,10 @@ brew_to_nix = {
     "zsh-syntax-highlighting": "programs.zsh.syntaxHighlighting",
     "glzr-io/tap/glazewm": "cask:glazewm",
     "swiftbar": "cask:swiftbar",
-    "ghostty": "cask:ghostty",
     "font-jetbrains-mono-nerd-font": "cask:font-jetbrains-mono-nerd-font",
 }
 
 nix_only = {"nh", "nvd", "nix-tree", "nil"}
-
-work_mac_only = {"cask:ghostty"}
 
 def read(path):
     return (root / path).read_text()
@@ -89,7 +86,7 @@ def compare(label, left, right):
 
 
 compare("on the Mac with Nix, missing on the Mac without Nix", darwin - nix_only, brew)
-compare("on the Mac without Nix, missing on the Mac with Nix", brew - work_mac_only, darwin)
+compare("on the Mac without Nix, missing on the Mac with Nix", brew, darwin)
 
 if problems:
     print("package lists out of sync:")
