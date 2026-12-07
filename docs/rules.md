@@ -12,7 +12,7 @@
 
 The dotfiles manage what they declare, not everything on a machine. A machine may carry more: Homebrew formulae, npm globals, apps installed for one job or one employer. That is fine and stays out of the repo. Two things are not fine:
 
-1. **A gap in the managed set.** Everything the repo declares for the Macs is declared for both of them, and everything shared with NixOS is declared there too. NixOS-only tools live in `nix/home/nixos/default.nix` and are not compared; `.github/scripts/packages.py` holds the only other exceptions: Nix tooling (`nh`, `nvd`, `nix-tree`, `nil`) and the Ghostty cask of the work Mac. The script runs in CI and fails on any other difference; names that differ between Nix and Homebrew are mapped there.
+1. **A gap in the managed set.** Everything the repo declares for the Macs is declared for both of them, and everything shared with NixOS is declared there too. NixOS-only tools live in `nix/home/nixos/default.nix` and are not compared; `.github/scripts/packages.py` holds the only other exceptions: Nix tooling (`nh`, `nvd`, `nix-tree`, `nil`). The script runs in CI and fails on any other difference; names that differ between Nix and Homebrew are mapped there.
 2. **A conflict with the managed set.** An extra local package must not replace or shadow a managed one: the same tool from a second source (Homebrew and npm, Homebrew and a curl installer), a second copy earlier in `PATH`, or a local config file in a path the repo owns. When a managed tool needs to come from somewhere else on one machine, the repo says so.
 
 Neither installer removes extras: `brew bundle` runs without cleanup and nix-darwin has `onActivation.cleanup = "none"`.

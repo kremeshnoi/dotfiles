@@ -25,4 +25,4 @@ Record the decision as an ADR.
 
 ## 4. Fira Code Nerd Font on the work Mac
 
-`font-fira-code-nerd-font` is installed but no managed config uses it; Ghostty uses JetBrainsMono Nerd Font. Check whether another app needs it, then uninstall it with `brew uninstall --cask font-fira-code-nerd-font` or leave it as a local extra.
+`font-fira-code-nerd-font` is installed but no managed config uses it. Check whether another app needs it, then uninstall it with `brew uninstall --cask font-fira-code-nerd-font` or leave it as a local extra.

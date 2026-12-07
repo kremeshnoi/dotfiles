@@ -5,7 +5,7 @@ Configs for NixOS under WSL, a Mac with nix-darwin, a Mac without Nix and the Wi
 ```
 nix/       submodule → nix-config: NixOS-WSL and nix-darwin with one home-manager setup
 shared/    configs that work on any OS: zsh, git, Helix, herdr, Claude skills
-mac/       submodule → mac-ricing: GlazeWM, SwiftBar, Ghostty, herdr for macOS, and install.sh for a Mac without Nix
+mac/       submodule → mac-ricing: GlazeWM, SwiftBar, herdr for macOS, and install.sh for a Mac without Nix
 windows/   submodule → win-ricing: the Windows rice
 docs/      how it works, rules, decisions
 ```

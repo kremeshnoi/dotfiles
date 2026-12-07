@@ -79,7 +79,6 @@ The submodule nix-config ([ADR 0019](adr/0019-nix-in-its-own-repo.md)).
 | `glazewm/config.yaml` | GlazeWM of the work Mac | — | copied to `~/.glzr/glazewm/` |
 | `glazewm/kill-workspace.sh` | quits the apps of the focused workspace | — | copied |
 | `swiftbar/glazewm.sh` | active workspace in the menu bar | — | copied to `~/.config/swiftbar/` |
-| `ghostty/config` | Ghostty, work Mac only | — | copied to `~/.config/ghostty/` |
 | `herdr/space-colors/` | work-only plugin and `sidebar.toml` | — | plugin registered from the checkout, `sidebar.toml` appended to the config |
 
 ## windows/ (win-ricing)
