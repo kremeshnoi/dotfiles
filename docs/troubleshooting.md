@@ -8,6 +8,14 @@ Failures already met, with the cause and the fix.
 
 On the work Mac a release binary downloaded with curl into `$HOME` is killed with SIGKILL (exit 137), although `codesign -v` says it is valid and the same bytes run from `/tmp`. Install the tool from Homebrew instead; that is why herdr comes from Homebrew there ([ADR 0006](adr/0006-pin-herdr.md)).
 
+### A compiled helper is killed by Endpoint Security
+
+On the work Mac a binary built locally with `swiftc` is killed at once, from `$HOME` and from `/tmp` alike: `launchctl print` shows `last exit reason = OS_REASON_ENDPOINTSECURITY`, a shell shows exit 137. Use an interpreter Apple signs instead. `/usr/bin/swift file.swift` works but keeps about 340 MB resident, so the GlazeWM watchdog is Python run by `/usr/bin/python3`.
+
+### GlazeWM hotkeys stop working while GlazeWM runs
+
+macOS disables a `CGEventTap` whose callback stalls, and Windows drops a `WH_KEYBOARD_LL` hook the same way; GlazeWM 3.10.1 never re-enables it, and `wm-reload-config` does not help. IPC keeps working, so `glazewm command ...` still switches workspaces. The `glazewm-watchdog` agent on the Mac and `watchdog.ps1` on Windows notice it and restart GlazeWM; see `~/.glzr/glazewm/watchdog.log`.
+
 ### GlazeWM cannot find a script
 
 GlazeWM runs `shell-exec` commands from `/` and does not expand `~` or `$HOME` in arguments. Go through bash: `shell-exec /bin/bash -c $HOME/.glzr/glazewm/kill-workspace.sh`. The environment does carry `HOME`.

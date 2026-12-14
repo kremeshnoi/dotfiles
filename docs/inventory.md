@@ -37,7 +37,7 @@ The submodule nix-config ([ADR 0019](adr/0019-nix-in-its-own-repo.md)).
 | `home/helix.nix` | Helix wrapped with the language servers; `shared/helix` → `~/.config/helix` |
 | `home/herdr.nix` | `~/.config/herdr/config.toml` from `shared/herdr/base.toml`, the keys file the platform sets in `dotfiles.herdrKeys` and the space-colors sidebar; plugin registration on activation |
 | `home/claude.nix` | each `shared/claude/skills/<name>` → `~/.claude/skills/<name>` |
-| `home/darwin/default.nix` | the Mac with Nix only: its packages, home dir, GlazeWM, kill-workspace, SwiftBar plugin, `keys-macos.toml` for herdr, lazygit and lazydocker configs under `~/Library/Application Support` |
+| `home/darwin/default.nix` | the Mac with Nix only: its packages, home dir, GlazeWM, kill-workspace, the GlazeWM watchdog agent, SwiftBar plugin, `keys-macos.toml` for herdr, lazygit and lazydocker configs under `~/Library/Application Support` |
 | `home/darwin/glazewm/`, `swiftbar/` | the configs that module places: GlazeWM with the workspaces of the Windows host (Optimum in `terminal`, Zen in `browser`) and the SwiftBar plugin; the work Mac keeps its own in `mac/` |
 | `home/nixos/default.nix` | NixOS only: its packages (compilers, runtimes, Docker clients), home dir, `SSH_AUTH_SOCK`, `keys-windows.toml` for herdr, `herdr-nav`, lazygit and lazydocker configs under `~/.config` |
 | `home/nixos/herdr-nav` | the socket server AutoHotkey talks to, run by `herdr-navd` → `~/.local/bin/herdr-nav` |
@@ -78,6 +78,7 @@ The submodule nix-config ([ADR 0019](adr/0019-nix-in-its-own-repo.md)).
 | `helix/hx` | `hx` wrapper: Homebrew's language servers first in `PATH` | — | copied to `~/.local/bin/hx` |
 | `glazewm/config.yaml` | GlazeWM of the work Mac | — | copied to `~/.glzr/glazewm/` |
 | `glazewm/kill-workspace.sh` | quits the apps of the focused workspace | — | copied |
+| `glazewm/watchdog.py`, `glazewm/watchdog.plist` | launchd agent `glazewm-watchdog` at login: restarts GlazeWM when macOS has disabled its keyboard event tap | — | copied to `~/.glzr/glazewm/` and `~/Library/LaunchAgents/glazewm-watchdog.plist`, loaded by `install.sh` |
 | `swiftbar/glazewm.sh` | active workspace in the menu bar | — | copied to `~/.config/swiftbar/` |
 | `herdr/space-colors/` | work-only plugin and `sidebar.toml` | — | plugin registered from the checkout, `sidebar.toml` appended to the config |
 
