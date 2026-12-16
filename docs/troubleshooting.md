@@ -36,6 +36,10 @@ The macOS file system is case-insensitive, so `docs/claude.md` is the same file 
 
 It is pinned with `brew pin`, so `brew upgrade` skips it. Unpin, upgrade, pin again, and bump `shared/herdr/versions.toml` with the Nix hashes.
 
+### The lazygit preview shows `dyld: Library not loaded`
+
+`delta` links Homebrew's `libgit2`, and an upgrade of a library under it, such as `llhttp`, leaves the old `libgit2` bottle pointing at a dylib that is gone. `brew upgrade libgit2` installs the rebuilt bottle; `brew outdated` lists it.
+
 ## herdr
 
 ### The sidebar shows no workspace names
