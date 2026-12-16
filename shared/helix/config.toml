@@ -21,7 +21,7 @@ display-messages = true
 
 [editor.statusline]
 left = []
-center = ["spinner", "file-name"]
+center = ["spinner", "file-name", "file-modification-indicator"]
 right = ["diagnostics", "workspace-diagnostics"]
 
 [editor.soft-wrap]
