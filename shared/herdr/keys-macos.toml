@@ -9,3 +9,9 @@ focus_pane_left = "alt+shift+h"
 focus_pane_down = "prefix+down"
 focus_pane_up = "prefix+up"
 focus_pane_right = "alt+shift+l"
+
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "kremeshnoi.helix-sessions.toggle"
+description = "helix sessions"
