@@ -51,5 +51,6 @@ The same navigation on both systems: `h`/`l` switch tabs, `j`/`k` switch workspa
 | agents | `alt+shift+j` / `alt+shift+k` | `lwin+shift+j` / `lwin+shift+k` |
 | panes | `alt+shift+h` / `alt+shift+l` | `lwin+shift+h` / `lwin+shift+l` |
 | pane up / down | `ctrl+b` then `up` / `down` | `ctrl+b` then `up` / `down` |
+| helix sessions sidebar | `ctrl+b` then `f` | `ctrl+b` then `f` |
 
 macOS reaches them in herdr's own config. On Windows, Win combos never reach a TUI behind the terminal, so AutoHotkey catches them and hands them to `herdr-nav`, see [herdr.md](herdr.md).
